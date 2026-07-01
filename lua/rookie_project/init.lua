@@ -70,11 +70,7 @@ local function set_quickfix(projects)
     local qf = {}
     for idx, p in ipairs(projects) do
         local extra_space = (idx >= 0 and idx <= 9) and " " or ""
-        local text = string.format(
-            "%-" .. w .. "s" .. extra_space .. " | %s",
-            p.name,
-            p.path
-        )
+        local text = string.format("%-" .. w .. "s" .. extra_space .. " | %s", p.name, p.path)
         table.insert(qf, { lnum = idx, text = text })
     end
     vim.fn.setqflist(qf, "r")
@@ -177,17 +173,10 @@ function M.project_add()
     end
 
     if exists then
-        local ans = vim.fn.input(
-            "Project '"
-                .. name
-                .. "' exists. Overwrite with current path? (y/N): "
-        )
+        local ans =
+            vim.fn.input("Project '" .. name .. "' exists. Overwrite with current path? (y/N): ")
         if ans:lower() ~= "y" then
-            vim.api.nvim_echo(
-                { { "Project add canceled.", "WarningMsg" } },
-                true,
-                {}
-            )
+            vim.api.nvim_echo({ { "Project add canceled.", "WarningMsg" } }, true, {})
             return
         end
         local out = {}
@@ -199,21 +188,13 @@ function M.project_add()
             end
         end
         write_projects(out)
-        vim.api.nvim_echo(
-            { { "\nProject " .. name .. " updated to " .. path, "None" } },
-            true,
-            {}
-        )
+        vim.api.nvim_echo({ { "\nProject " .. name .. " updated to " .. path, "None" } }, true, {})
         return
     end
 
     table.insert(projects, { name = name, path = path })
     write_projects(projects)
-    vim.api.nvim_echo(
-        { { "\nProject " .. name .. " added at " .. path, "None" } },
-        true,
-        {}
-    )
+    vim.api.nvim_echo({ { "\nProject " .. name .. " added at " .. path, "None" } }, true, {})
 end
 
 function M.project_remove()
@@ -240,11 +221,7 @@ function M.project_remove()
     end
 
     write_projects(out)
-    vim.api.nvim_echo(
-        { { "\nProject " .. prj.name .. " removed.", "None" } },
-        true,
-        {}
-    )
+    vim.api.nvim_echo({ { "\nProject " .. prj.name .. " removed.", "None" } }, true, {})
     set_quickfix(out)
 end
 
@@ -263,7 +240,7 @@ function M.project_rename()
     end
 
     local prj = items[idx]
-    local newname = vim.fn.input("Enter new project name: ")
+    local newname = vim.fn.input("Enter new project name: ", prj.name)
     if newname == "" then
         newname = prj.name
     end
